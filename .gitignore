@@ -1,0 +1,10 @@
+# Diese Datei sagt Git, welche Dateien NICHT hochgeladen werden (Bau-Reste, lokale Einstellungen, Schlüssel).
+.gradle/
+build/
+app/build/
+local.properties
+.idea/
+*.iml
+.DS_Store
+*.jks
+*.keystore
