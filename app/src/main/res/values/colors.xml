@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Diese Datei enthält die Farben, die Android außerhalb der Oberfläche braucht (Startbildschirm, Icon). -->
+<resources>
+    <color name="earth_night">#FF0F1311</color>
+    <color name="icon_background">#FF1A201C</color>
+</resources>

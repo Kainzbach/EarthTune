@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Diese Datei zeichnet das App-Icon: eine Erde mit Umlaufbahn und einer Schallwelle (vorläufig). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Umlaufbahn -->
+    <path
+        android:pathData="M54,26a28,28 0,1 1,0 56a28,28 0,1 1,0 -56z"
+        android:strokeColor="#FF9AD4A6"
+        android:strokeWidth="2.5"
+        android:fillColor="#00000000" />
+    <!-- Erde -->
+    <path
+        android:pathData="M54,38a16,16 0,1 1,0 32a16,16 0,1 1,0 -32z"
+        android:fillColor="#FF9AD4A6" />
+    <!-- Schallwelle quer durch die Erde -->
+    <path
+        android:pathData="M40,54 Q44,46 48,54 T56,54 T64,54 T68,54"
+        android:strokeColor="#FF0F1311"
+        android:strokeWidth="2.5"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000" />
+    <!-- Mond / Punkt auf der Bahn -->
+    <path
+        android:pathData="M80,46a4,4 0,1 1,0 8a4,4 0,1 1,0 -8z"
+        android:fillColor="#FFBFE6C7" />
+</vector>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Diese Datei enthält alle deutschen Texte der App. -->
+<resources>
+    <string name="permission_explain">EarthTune braucht Zugriff auf deine Musik, um deine Lieder anzuzeigen und abzuspielen.</string>
+    <string name="permission_button">Zugriff erlauben</string>
+    <string name="no_songs">Keine Lieder auf diesem Gerät gefunden.</string>
+    <string name="earth_tone_active">Erdjahr · A = %1$s Hz</string>
+    <string name="play">Abspielen</string>
+    <string name="pause">Pause</string>
+    <string name="next">Weiter</string>
+    <string name="previous">Zurück</string>
+</resources>
