@@ -1,4 +1,4 @@
-// Diese Datei zeigt den kleinen Hinweis „Erdjahr · 432,0976 Hz“.
+// Diese Datei zeigt den kleinen Hinweis auf den gewählten Ton, z. B. „Erdjahr · 432,0976 Hz“.
 package io.github.kainzbach.earthtune.ui
 
 import androidx.compose.material3.MaterialTheme
@@ -7,16 +7,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import io.github.kainzbach.earthtune.R
-import io.github.kainzbach.earthtune.tuning.EarthTone
-import java.util.Locale
+import io.github.kainzbach.earthtune.tuning.TuningTarget
 
 @Composable
-fun EarthToneLabel(modifier: Modifier = Modifier) {
+fun EarthToneLabel(tone: TuningTarget, modifier: Modifier = Modifier) {
     Text(
-        stringResource(
-            R.string.earth_tone_active,
-            String.format(Locale.getDefault(), "%.4f", EarthTone.EARTH_A_HZ),
-        ),
+        stringResource(R.string.tone_label, stringResource(tone.nameRes()), tone.formattedHz()),
         style = MaterialTheme.typography.labelSmall,
         color = MaterialTheme.colorScheme.primary,
         modifier = modifier,

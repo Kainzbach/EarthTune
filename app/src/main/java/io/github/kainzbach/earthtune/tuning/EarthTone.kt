@@ -1,4 +1,4 @@
-// Diese Datei enthält die exakten Werte des Erdjahr-Tons nach Hans Cousto ("Die Kosmische Oktave").
+// Diese Datei enthält die exakten Werte der Erdjahr-Töne nach Hans Cousto ("Die Kosmische Oktave").
 package io.github.kainzbach.earthtune.tuning
 
 import kotlin.math.log2
@@ -22,4 +22,13 @@ object EarthTone {
 
     /** Verschiebung in Cent. ≈ −31,375665 */
     val CENTS: Double = 1200.0 * log2(PITCH_FACTOR)
+
+    /** Sternenjahr (siderisches Jahr): Umlauf gemessen an den Sternen, in Tagen. */
+    const val SIDEREAL_YEAR_DAYS = 365.256363004
+
+    /** Sternenjahr in Sekunden. ≈ 31.558.149,7635456 s */
+    val SIDEREAL_YEAR_SECONDS: Double = SIDEREAL_YEAR_DAYS * 86_400.0
+
+    /** Kammerton A aus dem Sternenjahr, gleiche Rechnung wie oben. ≈ 432,080819371422 Hz */
+    val SIDEREAL_A_HZ: Double = 2.0.pow(32) / SIDEREAL_YEAR_SECONDS * 2.0.pow(8.0 / 12.0) * 2.0
 }

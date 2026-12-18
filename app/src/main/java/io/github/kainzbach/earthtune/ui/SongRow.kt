@@ -4,10 +4,12 @@ package io.github.kainzbach.earthtune.ui
 import androidx.compose.foundation.clickable
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.ListItem
+import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import io.github.kainzbach.earthtune.library.Song
@@ -29,6 +31,7 @@ fun SongRow(song: Song, isCurrent: Boolean, onClick: () -> Unit) {
         trailingContent = {
             Text(formatTime(song.durationMs), style = MaterialTheme.typography.labelMedium)
         },
+        colors = ListItemDefaults.colors(containerColor = Color.Transparent),
         modifier = Modifier.clickable(onClick = onClick),
     )
     HorizontalDivider()

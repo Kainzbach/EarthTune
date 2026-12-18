@@ -1,11 +1,10 @@
-// Diese Datei zeigt die Leiste unten: Cover, aktuelles Lied, Erdton-Hinweis, Zurück/Abspielen/Weiter. Antippen öffnet den großen Player.
+// Diese Datei zeigt die Leiste unten: Cover, aktuelles Lied, Ton-Hinweis, Zurück/Abspielen/Weiter. Antippen öffnet den großen Player.
 package io.github.kainzbach.earthtune.ui
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -27,12 +26,13 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import io.github.kainzbach.earthtune.R
 import io.github.kainzbach.earthtune.playback.PlayerConnection
+import io.github.kainzbach.earthtune.tuning.TuningTarget
 
 @Composable
-fun PlayerBar(connection: PlayerConnection, onOpen: () -> Unit) {
+fun PlayerBar(connection: PlayerConnection, tone: TuningTarget, onOpen: () -> Unit) {
     Surface(tonalElevation = 3.dp, modifier = Modifier.clickable(onClick = onOpen)) {
         Row(
-            modifier = Modifier.navigationBarsPadding().padding(horizontal = 12.dp, vertical = 8.dp),
+            modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             CoverImage(connection.artwork, Modifier.size(48.dp))
@@ -44,7 +44,7 @@ fun PlayerBar(connection: PlayerConnection, onOpen: () -> Unit) {
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
-                EarthToneLabel()
+                EarthToneLabel(tone)
             }
             IconButton(onClick = connection::previous) {
                 Icon(Icons.Filled.SkipPrevious, contentDescription = stringResource(R.string.previous))

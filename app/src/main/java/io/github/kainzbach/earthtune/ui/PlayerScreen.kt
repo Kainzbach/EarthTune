@@ -33,9 +33,10 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import io.github.kainzbach.earthtune.R
 import io.github.kainzbach.earthtune.playback.PlayerConnection
+import io.github.kainzbach.earthtune.tuning.TuningTarget
 
 @Composable
-fun PlayerScreen(connection: PlayerConnection, onClose: () -> Unit) {
+fun PlayerScreen(connection: PlayerConnection, tone: TuningTarget, onClose: () -> Unit) {
     Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
         Column(
             modifier = Modifier.fillMaxSize().systemBarsPadding().padding(horizontal = 24.dp, vertical = 8.dp),
@@ -69,7 +70,7 @@ fun PlayerScreen(connection: PlayerConnection, onClose: () -> Unit) {
                 overflow = TextOverflow.Ellipsis,
             )
             Spacer(Modifier.height(4.dp))
-            EarthToneLabel()
+            EarthToneLabel(tone)
             Spacer(Modifier.height(16.dp))
 
             SongProgress(connection)

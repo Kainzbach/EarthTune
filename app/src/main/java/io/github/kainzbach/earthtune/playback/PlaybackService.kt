@@ -3,6 +3,7 @@ package io.github.kainzbach.earthtune.playback
 
 import android.app.PendingIntent
 import android.content.Intent
+import android.content.SharedPreferences
 import androidx.media3.common.AudioAttributes
 import androidx.media3.common.C
 import androidx.media3.common.MediaItem
@@ -12,6 +13,7 @@ import androidx.media3.session.MediaSessionService
 import com.google.common.util.concurrent.Futures
 import com.google.common.util.concurrent.ListenableFuture
 import io.github.kainzbach.earthtune.MainActivity
+import io.github.kainzbach.earthtune.settings.ToneSettings
 import io.github.kainzbach.earthtune.tuning.PitchShifter
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -24,6 +26,12 @@ class PlaybackService : MediaSessionService() {
     private var mediaSession: MediaSession? = null
     private var saver: PlaybackSaver? = null
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
+
+    private val toneListener = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
+        if (key == ToneSettings.KEY_TONE) {
+            mediaSession?.player?.let { PitchShifter.apply(it, ToneSettings.load(this)) }
+        }
+    }
 
     override fun onCreate() {
         super.onCreate()
@@ -38,8 +46,9 @@ class PlaybackService : MediaSessionService() {
             .setHandleAudioBecomingNoisy(true) // pausiert, wenn Kopfhörer abgezogen werden
             .build()
 
-        // Erdjahr-Ton ist immer an (Version 0.1)
-        PitchShifter.applyEarthTone(player)
+        // Gewählten Ton anwenden und bei jeder Änderung in den Einstellungen sofort umstellen
+        PitchShifter.apply(player, ToneSettings.load(this))
+        ToneSettings.prefs(this).registerOnSharedPreferenceChangeListener(toneListener)
 
         mediaSession = MediaSession.Builder(this, player)
             .setCallback(SessionCallback())
@@ -54,6 +63,7 @@ class PlaybackService : MediaSessionService() {
 
     override fun onDestroy() {
         saver?.save()
+        ToneSettings.prefs(this).unregisterOnSharedPreferenceChangeListener(toneListener)
         scope.cancel()
         mediaSession?.run {
             player.release()

@@ -1,9 +1,10 @@
-// Diese Datei baut die App zusammen: Berechtigung, Suche, Liederliste, Leiste unten und großer Player.
+// Diese Datei baut die App zusammen: Seiten „Lieder“ und „Einstellungen“, Leiste unten und großer Player.
 package io.github.kainzbach.earthtune.ui
 
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
@@ -21,6 +22,7 @@ import io.github.kainzbach.earthtune.library.MusicLibrary
 import io.github.kainzbach.earthtune.library.Song
 import io.github.kainzbach.earthtune.library.SongSearch
 import io.github.kainzbach.earthtune.playback.PlayerConnection
+import io.github.kainzbach.earthtune.settings.ToneSettings
 
 @Composable
 fun EarthTuneApp() {
@@ -46,35 +48,53 @@ fun EarthTuneApp() {
     var query by rememberSaveable { mutableStateOf("") }
     val shownSongs = remember(songs, query) { songs?.let { SongSearch.filter(it, query) } }
 
-    // Großer Player offen?
+    // Gewählter Ton (der Musikdienst hört selbst auf Änderungen)
+    var tone by remember { mutableStateOf(ToneSettings.load(context)) }
+
+    // Seite und großer Player
+    var tab by rememberSaveable { mutableStateOf(AppTab.SONGS) }
     var playerOpen by rememberSaveable { mutableStateOf(false) }
     val hasSong = connection.currentTitle.isNotEmpty()
 
     if (playerOpen && hasSong) {
         BackHandler { playerOpen = false }
-        PlayerScreen(connection = connection, onClose = { playerOpen = false })
-    } else {
-        Scaffold(
-            bottomBar = {
-                if (hasSong) PlayerBar(connection = connection, onOpen = { playerOpen = true })
+        PlayerScreen(connection = connection, tone = tone, onClose = { playerOpen = false })
+        return
+    }
+
+    // Zurück-Geste auf „Einstellungen“ führt zu „Lieder“
+    BackHandler(enabled = tab == AppTab.SETTINGS) { tab = AppTab.SONGS }
+
+    Scaffold(
+        bottomBar = {
+            Column {
+                if (hasSong) PlayerBar(connection = connection, tone = tone, onOpen = { playerOpen = true })
+                AppNavigationBar(current = tab, onSelect = { tab = it })
             }
-        ) { padding ->
-            if (!hasPermission) {
-                PermissionScreen(
-                    modifier = Modifier.padding(padding),
-                    onRequest = { launcher.launch(AudioPermission.requestList()) },
-                )
-            } else {
-                SongListScreen(
-                    songs = shownSongs,
-                    query = query,
-                    onQueryChange = { query = it },
-                    currentSongId = connection.currentSongId,
-                    modifier = Modifier.padding(padding),
-                    onSongClick = { index -> shownSongs?.let { connection.playSongs(it, index) } },
-                    onShuffleAll = { shownSongs?.let { connection.playShuffled(it) } },
-                )
-            }
+        }
+    ) { padding ->
+        when {
+            tab == AppTab.SETTINGS -> SettingsScreen(
+                tone = tone,
+                onToneChange = {
+                    tone = it
+                    ToneSettings.save(context, it)
+                },
+                modifier = Modifier.padding(padding),
+            )
+            !hasPermission -> PermissionScreen(
+                modifier = Modifier.padding(padding),
+                onRequest = { launcher.launch(AudioPermission.requestList()) },
+            )
+            else -> SongListScreen(
+                songs = shownSongs,
+                query = query,
+                onQueryChange = { query = it },
+                currentSongId = connection.currentSongId,
+                modifier = Modifier.padding(padding),
+                onSongClick = { index -> shownSongs?.let { connection.playSongs(it, index) } },
+                onShuffleAll = { shownSongs?.let { connection.playShuffled(it) } },
+            )
         }
     }
 }

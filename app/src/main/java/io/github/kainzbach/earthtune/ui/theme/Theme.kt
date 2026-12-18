@@ -15,6 +15,14 @@ private val EarthColors = darkColorScheme(
     onSurface = EarthText,
     surfaceVariant = EarthSurfaceHigh,
     onSurfaceVariant = EarthMuted,
+    // Ohne diese Werte nimmt Android seine lila Standardfarben (z. B. im Fortschrittsbalken und in der Leiste unten)
+    secondaryContainer = EarthGreenDeep,
+    onSecondaryContainer = EarthMint,
+    surfaceContainerLowest = EarthNight,
+    surfaceContainerLow = EarthSurface,
+    surfaceContainer = EarthSurface,
+    surfaceContainerHigh = EarthSurfaceHigh,
+    surfaceContainerHighest = EarthSurfaceHigh,
 )
 
 @Composable
