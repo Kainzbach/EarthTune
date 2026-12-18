@@ -13,6 +13,7 @@ private val EarthColors = darkColorScheme(
     onBackground = EarthText,
     surface = EarthSurface,
     onSurface = EarthText,
+    surfaceVariant = EarthSurfaceHigh,
     onSurfaceVariant = EarthMuted,
 )
 

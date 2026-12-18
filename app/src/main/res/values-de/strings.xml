@@ -4,7 +4,18 @@
     <string name="permission_explain">EarthTune braucht Zugriff auf deine Musik, um deine Lieder anzuzeigen und abzuspielen.</string>
     <string name="permission_button">Zugriff erlauben</string>
     <string name="no_songs">Keine Lieder auf diesem Gerät gefunden.</string>
-    <string name="earth_tone_active">Erdjahr · A = %1$s Hz</string>
+    <string name="no_results">Keine Treffer.</string>
+    <string name="earth_tone_active">Erdjahr · %1$s Hz</string>
+    <string name="search_hint">Lieder oder Künstler suchen</string>
+    <string name="clear_search">Suche löschen</string>
+    <string name="shuffle_all">Alle zufällig abspielen</string>
+    <string name="shuffle_on">Zufall an</string>
+    <string name="shuffle_off">Zufall aus</string>
+    <string name="repeat_off">Wiederholen aus</string>
+    <string name="repeat_all">Alle wiederholen</string>
+    <string name="repeat_one">Ein Lied wiederholen</string>
+    <string name="close_player">Player schließen</string>
+    <string name="cover">Cover</string>
     <string name="play">Abspielen</string>
     <string name="pause">Pause</string>
     <string name="next">Weiter</string>

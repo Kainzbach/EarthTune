@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Diese Datei zeichnet das einfarbige App-Icon für Designsymbole: nur Linien, damit die Schallwelle sichtbar bleibt. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Umlaufbahn -->
+    <path
+        android:pathData="M54,26a28,28 0,1 1,0 56a28,28 0,1 1,0 -56z"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="2.5"
+        android:fillColor="#00000000" />
+    <!-- Erde als Ring -->
+    <path
+        android:pathData="M54,38a16,16 0,1 1,0 32a16,16 0,1 1,0 -32z"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="3"
+        android:fillColor="#00000000" />
+    <!-- Schallwelle in der Erde -->
+    <path
+        android:pathData="M42,54 Q45,47 48,54 T54,54 T60,54 T66,54"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="2.5"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000" />
+    <!-- Mond auf der Bahn -->
+    <path
+        android:pathData="M80,46a4,4 0,1 1,0 8a4,4 0,1 1,0 -8z"
+        android:fillColor="#FFFFFFFF" />
+</vector>

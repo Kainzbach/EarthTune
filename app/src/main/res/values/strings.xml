@@ -5,7 +5,18 @@
     <string name="permission_explain">EarthTune needs access to your music to show and play your songs.</string>
     <string name="permission_button">Allow access</string>
     <string name="no_songs">No songs found on this device.</string>
-    <string name="earth_tone_active">Earth year tone · A = %1$s Hz</string>
+    <string name="no_results">No matches.</string>
+    <string name="earth_tone_active">Earth year · %1$s Hz</string>
+    <string name="search_hint">Search songs or artists</string>
+    <string name="clear_search">Clear search</string>
+    <string name="shuffle_all">Shuffle all</string>
+    <string name="shuffle_on">Shuffle on</string>
+    <string name="shuffle_off">Shuffle off</string>
+    <string name="repeat_off">Repeat off</string>
+    <string name="repeat_all">Repeat all</string>
+    <string name="repeat_one">Repeat one</string>
+    <string name="close_player">Close player</string>
+    <string name="cover">Cover</string>
     <string name="play">Play</string>
     <string name="pause">Pause</string>
     <string name="next">Next</string>

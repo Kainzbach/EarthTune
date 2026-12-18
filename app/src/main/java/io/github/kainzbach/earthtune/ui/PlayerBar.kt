@@ -1,10 +1,14 @@
-// Diese Datei zeigt die Leiste unten mit dem aktuellen Lied, Zurück, Abspielen/Pause, Weiter und dem Erdton-Hinweis.
+// Diese Datei zeigt die Leiste unten: Cover, aktuelles Lied, Erdton-Hinweis, Zurück/Abspielen/Weiter. Antippen öffnet den großen Player.
 package io.github.kainzbach.earthtune.ui
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.PlayArrow
@@ -23,16 +27,16 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import io.github.kainzbach.earthtune.R
 import io.github.kainzbach.earthtune.playback.PlayerConnection
-import io.github.kainzbach.earthtune.tuning.EarthTone
-import java.util.Locale
 
 @Composable
-fun PlayerBar(connection: PlayerConnection) {
-    Surface(tonalElevation = 3.dp) {
+fun PlayerBar(connection: PlayerConnection, onOpen: () -> Unit) {
+    Surface(tonalElevation = 3.dp, modifier = Modifier.clickable(onClick = onOpen)) {
         Row(
             modifier = Modifier.navigationBarsPadding().padding(horizontal = 12.dp, vertical = 8.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
+            CoverImage(connection.artwork, Modifier.size(48.dp))
+            Spacer(Modifier.width(12.dp))
             Column(modifier = Modifier.weight(1f)) {
                 Text(
                     connection.currentTitle,
@@ -40,14 +44,7 @@ fun PlayerBar(connection: PlayerConnection) {
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
-                Text(
-                    stringResource(
-                        R.string.earth_tone_active,
-                        String.format(Locale.getDefault(), "%.4f", EarthTone.EARTH_A_HZ),
-                    ),
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.primary,
-                )
+                EarthToneLabel()
             }
             IconButton(onClick = connection::previous) {
                 Icon(Icons.Filled.SkipPrevious, contentDescription = stringResource(R.string.previous))

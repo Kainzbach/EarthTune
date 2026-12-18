@@ -7,8 +7,11 @@
 
 ## What it does (version 0.1)
 
-- Shows all songs stored on your phone
+- Shows all songs stored on your phone, with search, length and cover
 - Plays them, also in the background and on the lock screen
+- Shuffle, repeat (all / one), progress bar with seeking
+- Full-screen player
+- Remembers the last song and position
 - Shifts every song to the Earth year tone (A = 432.0976 Hz instead of 440 Hz)
 
 ## Planned
